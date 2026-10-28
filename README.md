@@ -33,7 +33,7 @@ later ones about half a minute.
 | `practical_personalisation.ipynb` | The notebook used in class |
 | `profiles/PKN_CL_GDSC_mutations_prost.csv` | Mutation profiles of 8 prostate cell lines, mapped onto model nodes |
 | `profiles/PKN_CL_GDSC_RNA_norm_prost.csv` | Normalised expression profiles for 4 of those lines |
-| `models/PKN.bnd`, `models/PKN.cfg` | The prostate signalling model, in MaBoSS format |
+| `models/PKN.bnd`, `models/PKN.cfg` | Model of a cell line built around survival pathways, in MaBoSS format |
 | `models/PKN_genes.txt` | Which GDSC genes sit behind each model node |
 | `binder/Dockerfile` | The environment Binder builds, pinned to a tested CoLoMoTo image |
 | `environment.yml` | The exact software versions, for installing locally |
