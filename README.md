@@ -1,132 +1,76 @@
-# CSB2025 - Practical Material for the Computational Systems Biology course, Fall 2025, session 9
+# CSB personalisation practical
 
-This repository contains the practical material for Session 9 of the Computational Systems Biology (CSB 2025) course. It includes hands-on materials demonstrating the use of shell scripting, Python, and R for systems biology analyses.
+Building cell-line specific Boolean models from omics data (PROFILE) for
+**Computational Systems Biology** (42589), Master's in Bioinformatics, ETSE,
+Universitat de Valencia. **Session 9**.
 
-## Contents
+## The three practical sessions
 
-- `additional_files/` — Directory containing supplementary data and resources
-  - `PROFILE/` — Files related to PROFILE analysis
-  - `PROFILE_v2/` — Updated version of PROFILE analysis files
-- `Setting-up.txt` — Installation notes and environment setup instructions
-- `LICENSE` — License information for the repository
+| Session | Topic | Repository |
+|---|---|---|
+| S8 | Boolean modelling of signalling networks | [CSB_signalling](https://github.com/ArnauMontagud/CSB_signalling) |
+| **S9** | Cell-line specific models from omics data (PROFILE) | [CSB_personalisation](https://github.com/ArnauMontagud/CSB_personalisation) |
+| S10 | Constraint-based metabolic modelling and FBA | [CSB_metabolic](https://github.com/ArnauMontagud/CSB_metabolic) |
 
-## Citation and references
+All three are listed with their launch badges at
+[CSB_course_UV](https://github.com/ArnauMontagud/CSB_course_UV).
 
-The material was developed at Institut Curie by Pauline Traynard, Jonas Béal and Arnau Montagud based on two papers:
-- Béal, J., Montagud, A., Traynard, P., Barillot, E., & Calzone, L. (2019). "Personalization of logical models with multi-omics data allows clinical stratification of patients". *Frontiers in Physiology*, **9**, 1965. https://doi.org/10.3389/fphys.2018.01965
-- Montagud, A., Béal, J., Tobalina, L., Traynard, P., Subramanian, V., Szalai, B., Alföldi, R., Puskás, L., Valencia, A., Barillot, E., Saez-Rodriguez, J., & Calzone, L. (2022). "Patient-specific Boolean models of signalling networks guide personalised treatments". *eLife*, **11**, e72626. https://doi.org/10.7554/eLife.72626
+## Run it in your browser
 
-## Requirements
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ArnauMontagud/CSB_personalisation/HEAD?urlpath=lab/tree/practical_personalisation.ipynb)
 
-To reproduce the analyses in this session, you'll need:
+Click the badge. Nothing to install. First launch of the day takes a few minutes,
+later ones about half a minute.
 
-1. Shell environment (Bash/PowerShell)
-   - Basic command line tools
-   - Git for version control
+- **Binder keeps nothing.** `File > Download` your notebook as soon as you start,
+  and again at the end. The copy you download is what you hand in.
+- **Ten minutes without activity closes your session.** Download before the break.
 
-2. Python environment
-   - Python 3.8 or higher
-   - Key packages: numpy, pandas, matplotlib, seaborn
-   - Jupyter notebooks (optional, for interactive analysis)
+## What is in here
 
-3. R environment
-   - R 4.0 or higher
-   - Required R packages will be listed in the setup instructions
+| File | What it is |
+|---|---|
+| `practical_personalisation.ipynb` | The notebook used in class |
+| `profiles/PKN_CL_GDSC_mutations_prost.csv` | Mutation profiles of 8 prostate cell lines, mapped onto model nodes |
+| `profiles/PKN_CL_GDSC_RNA_norm_prost.csv` | Normalised expression profiles for 4 of those lines |
+| `models/PKN.bnd`, `models/PKN.cfg` | The prostate signalling model, in MaBoSS format |
+| `models/PKN_genes.txt` | Which GDSC genes sit behind each model node |
+| `binder/Dockerfile` | The environment Binder builds, pinned to a tested CoLoMoTo image |
+| `environment.yml` | The exact software versions, for installing locally |
+| `INSTALL.md` | How to run it on your own machine instead |
 
-### Environment Setup
+## What the notebook does
 
-The following steps will guide you through setting up your environment for Tasks 4 and 5:
+Takes profiles derived from GDSC data (mutations and expression) and turns them
+into cell-line specific MaBoSS models: a loss of function fixes a node's up rate
+to zero, a gain of function fixes its down rate to zero, and normalised
+expression scales both rates by `F^(2x-1)`. Then it simulates each line and
+compares the resulting phenotype probabilities.
 
-#### 1. Clone Required Repositories
+## The full PROFILE pipeline
 
-```bash
-# Clone main repositories
-git clone https://github.com/sysbio-curie/PROFILE.git
-git clone https://github.com/ArnauMontagud/PROFILE_v2.git
-```
+The profiles in `profiles/` were produced with the PROFILE pipeline, which maps
+GDSC omics data onto model nodes. The practical starts from its output. To
+regenerate the profiles yourself you need the original pipeline and the full GDSC
+matrices, which are not in this repository because of their size:
 
-#### 2. Set Up Data Files
+- <https://github.com/sysbio-curie/PROFILE>
+- <https://github.com/ArnauMontagud/PROFILE_v2>
 
-```bash
-# Navigate to data directory
-cd PROFILE/Data
+The 2025-26 edition of this repository, which carried the matrices and the R
+scripts, is still reachable at the `2025-26` tag.
 
-# Download and extract data files
-wget https://bitbucket.org/Arnau_Montagud/profile_repo_data/get/7dfdff0ea701.zip
+## References
 
-# Install unar for extraction (if not already installed)
-sudo apt install unar
+- Beal J, Montagud A, Traynard P, Barillot E, Calzone L (2019), "Personalization
+  of logical models with multi-omics data allows clinical stratification of
+  patients", *Frontiers in Physiology* 9:1965,
+  [doi:10.3389/fphys.2018.01965](https://doi.org/10.3389/fphys.2018.01965)
+- Montagud A, Beal J, Tobalina L, Traynard P, Subramanian V, Szalai B, Alfoldi R,
+  Puskas L, Valencia A, Barillot E, Saez-Rodriguez J, Calzone L (2022),
+  "Patient-specific Boolean models of signalling networks guide personalised
+  treatments", *eLife* 11:e72626,
+  [doi:10.7554/eLife.72626](https://doi.org/10.7554/eLife.72626)
 
-# Extract and organize files
-unar 7dfdff0ea701.zip
-mv ./Arnau_Montagud-profile_repo_data-7dfdff0ea701/METABRIC/* ./METABRIC/
-unar -o ./METABRIC/ ./METABRIC/data_CNA.7z
-unar -o ./METABRIC/ ./METABRIC/data_expression.7z
-
-# Manually download GDSC files from (the link will expire on 6/12/2025):
-https://www.swisstransfer.com/d/c3d4f256-166c-4a5a-bd4b-a37036518e63
-# Copy CNA_GDSC_Gene_level_CN.txt to PROFILE\Data\CL\
-```
-
-
-#### 3. Python Setup
-
-You can re-use the Python environment setup (using conda) from the previous session or install the required packages
-
-```bash
-
-conda activate CSB2025
-conda install numpy pandas matplotlib seaborn jupyter
-
-# Install required Python package
-pip install argparse
-```
-
-#### 4. R Installation (for WSL2)
-
-If you need to install R on WSL2, follow these steps:
-
-```bash
-# Update package indices
-sudo apt update -qq
-
-# Install required helper packages
-sudo apt install --no-install-recommends software-properties-common dirmngr
-
-# Add R repository signing key
-wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | sudo tee -a /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc
-
-# Add CRAN repository
-sudo add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
-
-# Install R
-sudo apt install --no-install-recommends r-base
-```
-You will need to install some libraries upon opening the R files.
-
-#### 5. Additional Setup
-
-- Copy the files from the `additional_files` folder to their corresponding folders as needed for your analysis.
-- Make sure all dependencies are properly installed before proceeding with the exercises.
-
-## Session Overview
-
-This session covers:
-
-- Shell scripting for data processing and analysis automation
-- Python-based analysis of biological networks
-- R-based statistical analysis and visualization
-- Integration of multiple tools and languages in bioinformatics workflows
-
-## Notebook tasks / exercises
-
-The notebook contains several hands-on tasks. Highlights:
-
-- **Task 4**: Obtain the profiles of GDSC cell lines to contextualise the PKN Boolean models.
-- **Task 5**: Run MaBoSS simulations on the personalised PKN model for different cell lines.
-- **Task 6**: Simulate another pair of drugs of your choosing.
-- **Stretch goal**: Version the heatmap figure of the combination of drugs (non-graded task).
-
-## License
-
-This repository is released under the BSD 3-Clause License. See `LICENSE` for details.
+Developed at Institut Curie by Pauline Traynard, Jonas Beal and Arnau Montagud,
+adapted for this course by Arnau Montagud (I2SysBio, CSIC-UV).

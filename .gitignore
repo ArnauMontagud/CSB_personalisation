@@ -1,0 +1,6 @@
+# produced when you run the notebook
+phenotypes.csv
+phenotypes.png
+
+# jupyter
+.ipynb_checkpoints/
