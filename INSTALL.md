@@ -33,7 +33,8 @@ conda activate CSB
 ```
 
 The versions are pinned on purpose. Installing the packages by hand without the
-pins gives you a GINsim build whose bioLQM tools are missing.
+pins gives you a newer GINsim with a newer Java, and with Java 17 or later the
+bioLQM tools are missing from Python.
 
 ## 3. Launch the notebook
 

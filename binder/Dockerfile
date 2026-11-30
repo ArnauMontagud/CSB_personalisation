@@ -6,9 +6,10 @@
 # versions cannot drift from one launch to the next.
 #
 # 2025-03-01 is the image verified to work with this notebook. Do not move to a
-# 2026 image without running the notebook end to end first: in the 2026 GINsim
-# builds the bioLQM tool registry comes back empty and biolqm.fixpoints
-# disappears.
+# newer image without running the notebook end to end first. What matters is
+# Java: when GINsim is driven from Python through py4j on Java 17 or later, the
+# bioLQM tools cannot be read and biolqm.fixpoints disappears, and the latest
+# GINsim build needs Java 25. The 2025-03-01 image uses Java 11.
 #
 # Note: because this binder/ directory exists, repo2docker ignores the
 # environment.yml at the root of the repository. That file stays for people

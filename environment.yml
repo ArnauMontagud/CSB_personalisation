@@ -4,14 +4,18 @@
 # zero errors using exactly these versions (311 packages, about 620 MB).
 #
 # DO NOT bump ginsim above 3.0.0b without testing first.
-# With ginsim 3.1.post20260708 and 3.1.post20261018 (the versions an unpinned
-# solve picks today) the Java side registers no bioLQM tools, so
-# biolqm.fixpoints, biolqm.trapspaces and biolqm.random simply stop existing
-# and the notebook dies at the attractor analysis. Tested with openjdk 11, 21
-# and 25, so it is the GINsim build and not the Java version.
+# The pin is really about Java: ginsim 3.0.0b pulls openjdk 11 on its own, so
+# Java needs no pin of its own. On Java 17 or later, py4j cannot iterate Java
+# collections, so from Python the list of bioLQM tools looks empty:
+# biolqm.fixpoints, biolqm.trapspaces and biolqm.random do not exist and the
+# notebook dies at the attractor analysis. An unpinned solve today picks
+# ginsim 3.1.post20261018, which requires openjdk >= 25, so it always hits this.
+# Checked on 2026-11-30 with conda-forge openjdk 11, 17, 21, 25 and 27.
+# A newer GINsim works if Java is started with
+# --add-opens=java.base/java.util=ALL-UNNAMED (for example through the
+# JDK_JAVA_OPTIONS environment variable).
 #
 # ginsim-python provides both the "ginsim" and the "biolqm" python modules.
-# ginsim 3.0.0b pulls openjdk 11 on its own, no need to pin Java here.
 
 name: CSB
 
