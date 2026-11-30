@@ -4,3 +4,8 @@ phenotypes.png
 
 # jupyter
 .ipynb_checkpoints/
+
+# solutions never live in the student repository
+*SOLUTION*
+*solution*
+*_solucion*
